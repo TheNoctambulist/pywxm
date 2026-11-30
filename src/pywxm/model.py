@@ -283,11 +283,16 @@ class DeviceRewards:
     """Reward information for a device."""
 
     total_rewards: float
-    latest_reward: TokenSummary
+    latest_reward: TokenSummary | None
+    """Most recent reward, or None if the API did not provide one."""
 
     @classmethod
     def unmarshal(cls, data: dict[str, Any]) -> "DeviceRewards":  # noqa: D102
         return DeviceRewards(
             total_rewards=data["total_rewards"],
-            latest_reward=TokenSummary.unmarshal(data["latest"]),
+            latest_reward=(
+                TokenSummary.unmarshal(latest)
+                if (latest := data.get("latest"))
+                else None
+            ),
         )
