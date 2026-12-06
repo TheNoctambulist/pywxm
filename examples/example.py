@@ -11,7 +11,7 @@ import aiohttp
 import pywxm
 
 
-async def main() -> None | int:
+async def main() -> int | None:
     refresh_token: str | None = None
     if len(sys.argv) > 1:
         refresh_token = sys.argv[1]
@@ -22,8 +22,8 @@ async def main() -> None | int:
         wxm_client = pywxm.WxmClient(session, refresh_token)
 
         if not refresh_token:
-            username = input("Username: ")
-            password = getpass.getpass()
+            username = await asyncio.to_thread(input, "Username: ")
+            password = await asyncio.to_thread(getpass.getpass)
 
             try:
                 refresh_token = await wxm_client.login(username, password)
